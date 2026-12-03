@@ -69,7 +69,9 @@ const ProductDetailActionBar = ({
           <DropdownMenuContent className="w-40" align="start">
             <DropdownMenuItem>
               <Pencil />
-              プロダクトを編集
+              <Link href={`/products/${productDetails?.id}/edit/`}>
+                プロダクトを編集
+              </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-destructive">
