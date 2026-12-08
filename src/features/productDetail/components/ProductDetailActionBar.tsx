@@ -22,9 +22,11 @@ import {
 const ProductDetailActionBar = ({
   productDetails,
   isOwner,
+  slug,
 }: {
   productDetails: ProductDetails;
   isOwner: boolean;
+  slug: string;
 }) => {
   const handleCopy = async () => {
     try {
@@ -69,9 +71,7 @@ const ProductDetailActionBar = ({
           <DropdownMenuContent className="w-40" align="start">
             <DropdownMenuItem>
               <Pencil />
-              <Link href={`/products/${productDetails?.id}/edit/`}>
-                プロダクトを編集
-              </Link>
+              <Link href={`/products/${slug}/edit/`}>プロダクトを編集</Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-destructive">

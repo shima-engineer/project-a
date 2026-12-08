@@ -59,6 +59,7 @@ const page = async ({
           <ProductDetailActionBar
             productDetails={productDetails}
             isOwner={isOwner}
+            slug={slug}
           />
         </div>
         {productDetails?.screenshots.length > 0 && (
