@@ -77,9 +77,12 @@ const ProductDetailPreview = () => {
   });
 
   useEffect(() => {
-    const objectUrl = productThumbnail
-      ? URL.createObjectURL(productThumbnail)
-      : null;
+    const objectUrl =
+      typeof productThumbnail === "string"
+        ? productThumbnail
+        : productThumbnail
+          ? URL.createObjectURL(productThumbnail)
+          : null;
 
     if (productThumbnailURLRef.current !== objectUrl) {
       productThumbnailURLRef.current = objectUrl;

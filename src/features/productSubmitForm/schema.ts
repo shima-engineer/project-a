@@ -17,6 +17,17 @@ import {
   PRODUCT_TECHNOLOGIES_MAX_COUNT,
 } from "./constants";
 
+const thumbnailFileSchema = z
+  .file({
+    error: "プロダクトのサムネイル画像をアップロードしてください。",
+  })
+  .max(MAX_THUMBNAIL_SIZE_BYTES, {
+    error: `サムネイル画像は${MAX_THUMBNAIL_SIZE_MB}MB以下にしてください。`,
+  })
+  .mime(["image/png", "image/jpeg", "image/svg+xml"], {
+    error: "サムネイル画像はPNG、JPG、SVG形式でアップロードしてください。",
+  });
+
 export const productSubmitFormSchema = z.object({
   productName: z
     .string()
@@ -103,16 +114,7 @@ export const productSubmitFormSchema = z.object({
       error: "料金タイプを選択してください。",
     }),
   ),
-  productThumbnail: z
-    .file({
-      error: "プロダクトのサムネイル画像をアップロードしてください。",
-    })
-    .max(MAX_THUMBNAIL_SIZE_BYTES, {
-      error: `サムネイル画像は${MAX_THUMBNAIL_SIZE_MB}MB以下にしてください。`,
-    })
-    .mime(["image/png", "image/jpeg", "image/svg+xml"], {
-      error: "サムネイル画像はPNG、JPG、SVG形式でアップロードしてください。",
-    }),
+  productThumbnail: thumbnailFileSchema,
   productScreenshots: z
     .array(
       z
@@ -134,6 +136,18 @@ export const productSubmitFormSchema = z.object({
     .optional(),
 });
 
+export const productEditFormSchema = productSubmitFormSchema.extend({
+  productThumbnail: z.union([thumbnailFileSchema, z.url()]),
+});
+
 export type ProductSubmitFormInput = z.input<typeof productSubmitFormSchema>;
 
 export type ProductSubmitFormValues = z.output<typeof productSubmitFormSchema>;
+
+export type ProductEditFormInput = z.input<typeof productEditFormSchema>;
+
+export type ProductEditFormValues = z.output<typeof productEditFormSchema>;
+
+export type ProductFormInput = z.input<typeof productEditFormSchema>;
+
+export type ProductFormValues = z.output<typeof productEditFormSchema>;
