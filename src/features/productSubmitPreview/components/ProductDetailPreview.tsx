@@ -99,9 +99,13 @@ const ProductDetailPreview = () => {
   useEffect(() => {
     const screenshots = productScreenshots ?? [];
 
+    // すべてのスクリーンショットが文字列の場合はそのままURLとして使用し、Fileオブジェクトの場合はObject URLを作成する
     const objectUrls = screenshots.map((screenshot) => ({
       id: crypto.randomUUID(),
-      url: URL.createObjectURL(screenshot),
+      url:
+        typeof screenshot === "string"
+          ? screenshot
+          : URL.createObjectURL(screenshot),
     }));
 
     if (productScreenshotURLsRef.current !== objectUrls) {

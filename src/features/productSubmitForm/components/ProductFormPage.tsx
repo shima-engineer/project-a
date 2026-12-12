@@ -54,7 +54,7 @@ const ProductFormPage = ({ mode, productDetails }: ProductFormPageProps) => {
           <ProductSubmitForm
             {...(mode === "edit"
               ? {
-                  mode: mode,
+                  mode: "edit",
                   productSlug: productDetails?.slug,
                 }
               : {

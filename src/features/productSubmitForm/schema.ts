@@ -28,6 +28,18 @@ const thumbnailFileSchema = z
     error: "サムネイル画像はPNG、JPG、SVG形式でアップロードしてください。",
   });
 
+const screenshotFileSchema = z
+  .file({
+    error: "プロダクトのスクリーンショット画像をアップロードしてください。",
+  })
+  .max(MAX_SCREENSHOT_SIZE_BYTES, {
+    error: `スクリーンショット画像は${MAX_SCREENSHOT_SIZE_MB}MB以下にしてください。`,
+  })
+  .mime(["image/png", "image/jpeg", "image/svg+xml"], {
+    error:
+      "スクリーンショット画像はPNG、JPG、SVG形式でアップロードしてください。",
+  });
+
 export const productSubmitFormSchema = z.object({
   productName: z
     .string()
@@ -116,20 +128,7 @@ export const productSubmitFormSchema = z.object({
   ),
   productThumbnail: thumbnailFileSchema,
   productScreenshots: z
-    .array(
-      z
-        .file({
-          error:
-            "プロダクトのスクリーンショット画像をアップロードしてください。",
-        })
-        .max(MAX_SCREENSHOT_SIZE_BYTES, {
-          error: `スクリーンショット画像は${MAX_SCREENSHOT_SIZE_MB}MB以下にしてください。`,
-        })
-        .mime(["image/png", "image/jpeg", "image/svg+xml"], {
-          error:
-            "スクリーンショット画像はPNG、JPG、SVG形式でアップロードしてください。",
-        }),
-    )
+    .array(screenshotFileSchema)
     .max(MAX_SCREENSHOT_COUNT, {
       message: `スクリーンショットは最大${MAX_SCREENSHOT_COUNT}枚までです。`,
     })
@@ -138,6 +137,12 @@ export const productSubmitFormSchema = z.object({
 
 export const productEditFormSchema = productSubmitFormSchema.extend({
   productThumbnail: z.union([thumbnailFileSchema, z.url()]),
+  productScreenshots: z
+    .array(z.union([screenshotFileSchema, z.url()]))
+    .max(MAX_SCREENSHOT_COUNT, {
+      message: `スクリーンショットは最大${MAX_SCREENSHOT_COUNT}枚までです。`,
+    })
+    .optional(),
 });
 
 export type ProductSubmitFormInput = z.input<typeof productSubmitFormSchema>;

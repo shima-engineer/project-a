@@ -1,10 +1,10 @@
 import type { ProductDetails } from "@/features/productDetail/queries/getProductDetails";
-import type { ProductSubmitFormInput } from "../schema";
+import type { ProductEditFormInput } from "../schema";
 import { productSubmitFormSchema, productEditFormSchema } from "../schema";
 
 export const mapProductDetailsToFormInput = (
   product: NonNullable<ProductDetails>,
-): ProductSubmitFormInput => {
+): ProductEditFormInput => {
   const category = productSubmitFormSchema.shape.productCategory.parse(
     product.categories.name,
   );
@@ -29,8 +29,8 @@ export const mapProductDetailsToFormInput = (
     product.thumbnail_url,
   );
 
-  const screenshots = productSubmitFormSchema.shape.productScreenshots.parse(
-    product.screenshots ?? [],
+  const screenshots = productEditFormSchema.shape.productScreenshots.parse(
+    product.screenshots?.map((screenshot) => screenshot.image_url) ?? [],
   );
 
   return {
