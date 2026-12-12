@@ -17,6 +17,7 @@ import { ProductDetailHeaderSkeleton } from "@/features/skelton/ProductDetailHea
 import { ProductDetailDeveloperInfoSkeleton } from "@/features/skelton/ProductDetailDeveloperInfoSkeleton";
 import { ProductDetailProductInfoSkeleton } from "@/features/skelton/ProductDetailProductInfoSkeleton";
 import { Period } from "@/types/period";
+import { getCurrentUser } from "@/features/auth/queries/getCurrentUser";
 
 const page = async ({
   params,
@@ -35,6 +36,11 @@ const page = async ({
       ? rawPeriodId
       : "daily";
   const productDetails = await getProductBySlug(slug);
+  const userId = productDetails?.user_id;
+
+  const currentUser = await getCurrentUser();
+
+  const isOwner = currentUser?.id === userId;
 
   if (!productDetails) return notFound();
 
@@ -50,7 +56,11 @@ const page = async ({
           </Suspense>
         </div>
         <div className="mb-10">
-          <ProductDetailActionBar productDetails={productDetails} />
+          <ProductDetailActionBar
+            productDetails={productDetails}
+            isOwner={isOwner}
+            slug={slug}
+          />
         </div>
         {productDetails?.screenshots.length > 0 && (
           <div className="mb-10">
@@ -81,7 +91,7 @@ const page = async ({
         </div>
       </div>
       <Suspense fallback={<ProductDetailProductInfoSkeleton />}>
-        <ProductDetailProductInfo productDetails={productDetails}/>
+        <ProductDetailProductInfo productDetails={productDetails} />
       </Suspense>
     </main>
   );

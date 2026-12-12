@@ -3,23 +3,35 @@
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  ProductSubmitFormInput,
+  ProductEditFormInput,
   productSubmitFormSchema,
-  ProductSubmitFormValues,
+  productEditFormSchema,
+  ProductFormInput,
+  ProductFormValues,
 } from "../schema";
+
+type ProductSubmitFormProviderProps =
+  | {
+      children: React.ReactNode;
+      mode: "create";
+      defaultValues?: never;
+    }
+  | {
+      children: React.ReactNode;
+      mode: "edit";
+      defaultValues: ProductEditFormInput;
+    };
 
 const ProductSubmitFormProvider = ({
   children,
-}: {
-  children: React.ReactNode;
-}) => {
-  const methods = useForm<
-    ProductSubmitFormInput,
-    unknown,
-    ProductSubmitFormValues
-  >({
-    resolver: zodResolver(productSubmitFormSchema),
-    defaultValues: {
+  mode,
+  defaultValues,
+}: ProductSubmitFormProviderProps) => {
+  const methods = useForm<ProductFormInput, unknown, ProductFormValues>({
+    resolver: zodResolver(
+      mode === "edit" ? productEditFormSchema : productSubmitFormSchema,
+    ),
+    defaultValues: defaultValues ?? {
       productName: "",
       productTagline: "",
       productWebsite: "",

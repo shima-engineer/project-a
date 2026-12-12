@@ -47,11 +47,17 @@ const MediaSection = () => {
   const productThumbnailURL = useMemo(() => {
     if (!productThumbnail) return null;
 
+    if (typeof productThumbnail === "string") {
+      return productThumbnail;
+    }
+
     return URL.createObjectURL(productThumbnail);
   }, [productThumbnail]);
 
   const productScreenshotsURLs = useMemo(() => {
-    return productScreenshots.map((file) => URL.createObjectURL(file));
+    return productScreenshots.map((file) =>
+      typeof file === "string" ? file : URL.createObjectURL(file),
+    );
   }, [productScreenshots]);
 
   useEffect(() => {
@@ -166,10 +172,13 @@ const MediaSection = () => {
     setSelectedScreenshotIndex(null);
   };
 
+  console.log(productThumbnail);
+
   return (
     <>
+      <p>JSON: {JSON.stringify(productThumbnail)}</p>
       <div className="mb-4">
-        <h2 className="mb-0.5 text-base font-semibold">TODO#12メディア</h2>
+        <h2 className="mb-0.5 text-base font-semibold">メディア</h2>
         <p className="text-xs text-muted-foreground">Media</p>
       </div>
       <div className="mb-4">
