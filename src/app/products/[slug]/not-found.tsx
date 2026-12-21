@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-// TODO#16: 存在しないslugの場合、notFound()で呼び出す
 const NotFound = () => {
   return (
     <div className="flex flex-col items-center justify-center h-screen gap-4">
