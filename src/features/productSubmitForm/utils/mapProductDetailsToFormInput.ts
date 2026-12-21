@@ -17,9 +17,7 @@ export const mapProductDetailsToFormInput = (
     product.product_tags.map((productTag) => productTag.tags.name),
   );
 
-  const features = productSubmitFormSchema.shape.productFeatures.parse(
-    product.features,
-  );
+  const features = product.features ?? "";
 
   const technologies = productSubmitFormSchema.shape.productTechnologies.parse(
     product.product_tech_stacks?.map((techStack) => techStack.tech_stacks.name),
