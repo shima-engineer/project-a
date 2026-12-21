@@ -10,7 +10,7 @@ import {
   ProductFormValues,
 } from "../schema";
 
-type ProductSubmitFormProviderProps =
+type ProductSubmitFormProviderProps = 
   | {
       children: React.ReactNode;
       mode: "create";

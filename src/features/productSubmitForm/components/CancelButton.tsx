@@ -29,7 +29,6 @@ const CancelButton = ({ productHref }: { productHref: string }) => {
         />
       ) : (
         <Link
-          onClick={handleBackClick}
           href={productHref}
           className={buttonVariants({ variant: "outline" })}
         >

@@ -39,7 +39,6 @@ const ProductBackButton = ({
         />
       ) : (
         <Link
-          onClick={handleBackClick}
           href={productHref}
           className="mb-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
