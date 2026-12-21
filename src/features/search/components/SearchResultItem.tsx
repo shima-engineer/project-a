@@ -22,7 +22,7 @@ const SearchResultItem = ({
   // 現在のユーザーがこの製品の所有者かどうかを判定
   // この情報をUpvoteButtonに渡すことで、所有者は投票できないようにする
   const isOwner = user?.id === product.user_id;
-  console.log(product.thumbnail_url);
+
   return (
     <li
       data-testid="search-result-item"

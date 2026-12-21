@@ -172,8 +172,6 @@ const MediaSection = () => {
     setSelectedScreenshotIndex(null);
   };
 
-  console.log(productThumbnail);
-
   return (
     <>
       <p>JSON: {JSON.stringify(productThumbnail)}</p>
