@@ -35,6 +35,14 @@ describe("editProduct", () => {
       },
     });
 
+    const user = await prisma.public_users.findUnique({
+  where: {
+    id: userId,
+  },
+});
+
+console.log({ userId, user });
+
     const product = await prisma.products.create({
       data: {
         user_id: userId,
