@@ -73,7 +73,10 @@ describe("SubmitActionBar", () => {
 
     // Assert
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(mockPush).toHaveBeenCalledWith(productURL);
+    expect(screen.getByRole("link", { name: "キャンセル" })).toHaveAttribute(
+      "href",
+      productURL,
+    );
   });
 
   it("変更後に変更を破棄するとプロダクト画面に遷移する", () => {
@@ -156,7 +159,6 @@ describe("SubmitActionBar", () => {
       name: "プロダクト名",
     });
 
-    
     fireEvent.change(input, {
       target: { value: "変更後の値" },
     });
