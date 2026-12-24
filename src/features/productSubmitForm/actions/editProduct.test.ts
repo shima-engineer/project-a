@@ -41,6 +41,19 @@ describe("editProduct", () => {
   },
 });
 
+
+console.log("対象ユーザーID:", userId);
+console.log("対象ユーザー:", user);
+
+console.log(
+  "登録済みユーザー一覧:",
+  await prisma.public_users.findMany({
+    select: {
+      id: true,
+    },
+  }),
+);
+
 console.log({ userId, user });
 
     const product = await prisma.products.create({
