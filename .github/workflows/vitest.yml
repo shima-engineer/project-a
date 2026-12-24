@@ -63,5 +63,25 @@ jobs:
       - name: Seed test data
         run: npm run seed:test
 
+      - name: Debug database
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+            SELECT current_database();
+
+            SELECT COUNT(*) FROM auth.users;
+            SELECT COUNT(*) FROM public.public_users;
+            SELECT COUNT(*) FROM public.products;
+
+            SELECT id FROM auth.users;
+            SELECT id FROM public.public_users;
+
+            SELECT
+              conname,
+              pg_get_constraintdef(oid)
+            FROM pg_constraint
+            WHERE conname = 'products_user_id_fkey';
+          SQL
+
+
       - name: Run Vitest
         run: npx vitest run
