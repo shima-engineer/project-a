@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { TEST_USER_ID } from "../../../../tests/constants";
 import { editProduct } from "./editProduct";
 import { prisma } from "@/lib/prisma";
 import { productEditFormSchema } from "../schema";
@@ -14,7 +15,7 @@ const remove = vi.fn();
 vi.mock("@/lib/supabase/server");
 
 describe("editProduct", () => {
-  const userId = "339d9685-b836-4802-b41c-22d0df440c3f";
+  const userId = TEST_USER_ID;
   const productSlug = "test-slug";
   let createdProductId: string | undefined;
   const existingThumbnailUrl = `https://example.supabase.co/storage/v1/object/public/thumbnails/${userId}/thumbnail.png`;
@@ -34,27 +35,6 @@ describe("editProduct", () => {
         name: "Developer Tools",
       },
     });
-
-    const user = await prisma.public_users.findUnique({
-  where: {
-    id: userId,
-  },
-});
-
-
-console.log("対象ユーザーID:", userId);
-console.log("対象ユーザー:", user);
-
-console.log(
-  "登録済みユーザー一覧:",
-  await prisma.public_users.findMany({
-    select: {
-      id: true,
-    },
-  }),
-);
-
-console.log({ userId, user });
 
     const product = await prisma.products.create({
       data: {

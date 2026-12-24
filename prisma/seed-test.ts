@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { TEST_USER_ID } from "../tests/constants";
 
 /**
  * CIの検索結合テスト用データ。
@@ -22,7 +23,7 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: databaseUrl }),
 });
 
-const USER_ID = "33e2e8cb-19c7-4690-a656-993f542ca122";
+const USER_ID = TEST_USER_ID;
 
 const categories = [
   { name: "AIツール", slug: "ai" },
