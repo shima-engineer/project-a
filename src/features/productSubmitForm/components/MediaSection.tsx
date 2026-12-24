@@ -174,7 +174,6 @@ const MediaSection = () => {
 
   return (
     <>
-      <p>JSON: {JSON.stringify(productThumbnail)}</p>
       <div className="mb-4">
         <h2 className="mb-0.5 text-base font-semibold">メディア</h2>
         <p className="text-xs text-muted-foreground">Media</p>
