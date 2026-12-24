@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { TEST_USER_ID } from "../tests/constants";
 
 /**
  * CIの検索結合テスト用データ。
@@ -22,7 +23,7 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: databaseUrl }),
 });
 
-const USER_ID = "33e2e8cb-19c7-4690-a656-993f542ca122";
+const USER_ID = TEST_USER_ID;
 
 const categories = [
   { name: "AIツール", slug: "ai" },
@@ -74,6 +75,80 @@ async function main() {
 
     categoryIds.set(category.slug, saved.id);
   }
+
+  // 編集テスト用プロダクト
+  const editCategoryId = categoryIds.get("web-app");
+
+  if (!editCategoryId) {
+    throw new Error("Category not found: web-app");
+  }
+
+  const editProductSlug = "integration-test-product-edit";
+
+  const editProductData = {
+    user_id: USER_ID,
+    category_id: editCategoryId,
+    name: "編集テスト用プロダクト",
+    tagline: "E2Eテスト用のプロダクトです",
+    url: "https://example.com",
+    description: "プロダクトの編集機能をテストするためのデータです。",
+    features: "プロダクトの投稿・編集機能",
+    pricing_type: "Freemium",
+    thumbnail_url: "https://example.com/thumbnail.png",
+    status: "published",
+    upvotes_count: 0,
+  };
+
+  const editProduct = await prisma.products.upsert({
+    where: { slug: editProductSlug },
+    update: editProductData,
+    create: {
+      slug: editProductSlug,
+      ...editProductData,
+    },
+  });
+
+  // タグ
+  const tag = await prisma.tags.upsert({
+    where: { name: "テスト" },
+    update: {},
+    create: {
+      name: "テスト",
+      slug: crypto.randomUUID(),
+    },
+  });
+
+  await prisma.product_tags.deleteMany({
+    where: { product_id: editProduct.id },
+  });
+
+  await prisma.product_tags.create({
+    data: {
+      product_id: editProduct.id,
+      tag_id: tag.id,
+    },
+  });
+
+  // 技術スタック
+  const techStack = await prisma.tech_stacks.upsert({
+    where: { name: "Next.js" },
+    update: {},
+    create: {
+      name: "Next.js",
+      slug: crypto.randomUUID(),
+    },
+  });
+
+  await prisma.product_tech_stacks.deleteMany({
+    where: { product_id: editProduct.id },
+  });
+
+  await prisma.product_tech_stacks.create({
+    data: {
+      product_id: editProduct.id,
+      stack_id: techStack.id,
+    },
+  });
 
   // 料金プラン検索用プロダクト
   const pricingCases = [
@@ -168,7 +243,7 @@ async function main() {
       .toLowerCase()
       .replaceAll(" ", "-")}`;
 
-    await prisma.products.upsert({
+    const savedProduct = await prisma.products.upsert({
       where: { slug },
       update: {
         name: product.name,
@@ -188,6 +263,32 @@ async function main() {
         pricing_type: product.pricing_type,
         status: "published",
         upvotes_count: product.upvotes,
+      },
+    });
+
+    // タグの初期化
+    await prisma.product_tags.deleteMany({
+      where: { product_id: savedProduct.id },
+    });
+
+    // タグの登録
+    await prisma.product_tags.create({
+      data: {
+        product_id: savedProduct.id,
+        tag_id: tag.id,
+      },
+    });
+
+    // 技術スタックの初期化
+    await prisma.product_tech_stacks.deleteMany({
+      where: { product_id: savedProduct.id },
+    });
+
+    // 技術スタックの登録
+    await prisma.product_tech_stacks.create({
+      data: {
+        product_id: savedProduct.id,
+        stack_id: techStack.id,
       },
     });
   }
