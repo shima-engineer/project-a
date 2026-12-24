@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const slug = "caae67d6-355d-4e46-8f46-e69d6066df63";
+const slug = "integration-test-product-edit";
 const productUrl = `http://localhost:3000/products/${slug}`;
 const editUrl = `${productUrl}/edit`;
 
