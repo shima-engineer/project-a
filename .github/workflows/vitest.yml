@@ -68,15 +68,16 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
             SELECT current_database();
 
-            SELECT COUNT(*) FROM auth.users;
-            SELECT COUNT(*) FROM public.public_users;
-            SELECT COUNT(*) FROM public.products;
+            SELECT table_schema, table_name
+            FROM information_schema.tables
+            WHERE table_schema IN ('public', 'auth');
 
             SELECT id FROM auth.users;
-            SELECT id FROM public.public_users;
 
             SELECT
               conname,
+              conrelid::regclass AS source_table,
+              confrelid::regclass AS referenced_table,
               pg_get_constraintdef(oid)
             FROM pg_constraint
             WHERE conname = 'products_user_id_fkey';
