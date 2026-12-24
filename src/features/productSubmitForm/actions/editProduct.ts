@@ -186,6 +186,7 @@ export const editProduct = async (
           where: {
             id: existingProduct.id,
             user_id: user.id,
+            updated_at: existingProduct.updated_at,
           },
           data: {
             name: data.productName,
