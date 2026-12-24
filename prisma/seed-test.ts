@@ -243,7 +243,7 @@ async function main() {
       .toLowerCase()
       .replaceAll(" ", "-")}`;
 
-    await prisma.products.upsert({
+    const savedProduct = await prisma.products.upsert({
       where: { slug },
       update: {
         name: product.name,
@@ -263,6 +263,32 @@ async function main() {
         pricing_type: product.pricing_type,
         status: "published",
         upvotes_count: product.upvotes,
+      },
+    });
+
+    // タグの初期化
+    await prisma.product_tags.deleteMany({
+      where: { product_id: savedProduct.id },
+    });
+
+    // タグの登録
+    await prisma.product_tags.create({
+      data: {
+        product_id: savedProduct.id,
+        tag_id: tag.id,
+      },
+    });
+
+    // 技術スタックの初期化
+    await prisma.product_tech_stacks.deleteMany({
+      where: { product_id: savedProduct.id },
+    });
+
+    // 技術スタックの登録
+    await prisma.product_tech_stacks.create({
+      data: {
+        product_id: savedProduct.id,
+        stack_id: techStack.id,
       },
     });
   }
