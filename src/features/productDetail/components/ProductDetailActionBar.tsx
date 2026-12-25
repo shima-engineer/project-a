@@ -8,6 +8,7 @@ import {
   Pencil,
   Trash,
 } from "lucide-react";
+import { useState } from "react";
 import Link from "next/link";
 import type { ProductDetails } from "../queries/getProductDetails";
 import { toast } from "sonner";
@@ -18,6 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import DeleteProductDialog from "@/features/productSubmitForm/components/DeleteProductDialog";
 
 const ProductDetailActionBar = ({
   productDetails,
@@ -28,6 +30,8 @@ const ProductDetailActionBar = ({
   isOwner: boolean;
   slug: string;
 }) => {
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -60,7 +64,7 @@ const ProductDetailActionBar = ({
         <Share2 className="w-4 h-4" />
         <span>共有</span>
       </button>
-      {isOwner && (
+      {isOwner && productDetails && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
@@ -72,7 +76,7 @@ const ProductDetailActionBar = ({
           </DropdownMenuTrigger>
 
           <DropdownMenuContent className="w-40" align="start">
-            <DropdownMenuItem asChild>
+            <DropdownMenuItem asChild className="cursor-pointer">
               <Link
                 href={`/products/${slug}/edit/`}
                 className="inline-flex items-center gap-2"
@@ -82,11 +86,22 @@ const ProductDetailActionBar = ({
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive">
+            <DropdownMenuItem
+              onClick={() => setIsDeleteDialogOpen(true)}
+              className="text-destructive cursor-pointer"
+            >
               <Trash />
               削除
             </DropdownMenuItem>
           </DropdownMenuContent>
+          {isDeleteDialogOpen && (
+            <DeleteProductDialog
+              onConfirm={() => setIsDeleteDialogOpen(false)}
+              productName={productDetails?.name}
+              open={isDeleteDialogOpen}
+              onOpenChange={setIsDeleteDialogOpen}
+            />
+          )}
         </DropdownMenu>
       )}
     </section>
