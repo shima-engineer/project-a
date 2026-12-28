@@ -3,7 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/prisma";
 import { productEditFormSchema } from "../schema";
-import { getStoragePathFromUrl } from "../utils/getStoragePathFromUrl";
+import { getStoragePathFromUrl } from "../../../utils/getStoragePathFromUrl";
 import type { z } from "zod";
 
 type ProductEditFormInput = z.input<typeof productEditFormSchema>;

@@ -96,7 +96,7 @@ const ProductDetailActionBar = ({
           </DropdownMenuContent>
           {isDeleteDialogOpen && (
             <DeleteProductDialog
-              onConfirm={() => setIsDeleteDialogOpen(false)}
+              productSlug={slug}
               productName={productDetails?.name}
               open={isDeleteDialogOpen}
               onOpenChange={setIsDeleteDialogOpen}

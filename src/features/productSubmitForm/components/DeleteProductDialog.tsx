@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactElement } from "react";
+import { deleteProduct } from "@/features/productDetail/actions/deleteProduct";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -9,18 +9,17 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 
 type DeleteProductDialogProps = {
-  onConfirm: () => void;
+  productSlug: string;
   productName: string;
   open: boolean;
   onOpenChange: (isOpen: boolean) => void;
 };
 
 const DeleteProductDialog = ({
-  onConfirm,
+  productSlug,
   productName,
   open,
   onOpenChange,
@@ -40,7 +39,7 @@ const DeleteProductDialog = ({
             type="button"
             variant="destructive"
             onClick={() => {
-              onConfirm();
+              deleteProduct(productSlug);
               onOpenChange(false);
             }}
             className="cursor-pointer"
